@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block title %}Your Purchase Plan - Smart Purchase Planner{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="result-header">
+        <h1>Your {{ data.purchase_type }} Purchase Plan</h1>
+        <p>Personalized financial analysis for {{ data.name }}</p>
+    </div>
+
+    <div class="result-grid">
+        <!-- Summary Cards -->
+        <div class="card summary-card">
+            <h3>💰 Down Payment</h3>
+            <div class="amount">₹{{ "{:,.2f}".format(data.down_payment) }}</div>
+            <p class="note">20% of item cost</p>
+        </div>
+
+        <div class="card summary-card">
+            <h3>🏦 Loan Amount</h3>
+            <div class="amount">₹{{ "{:,.2f}".format(data.loan_amount) }}</div>
+            <p class="note">{{ data.tenure_years }} years @ {{ data.interest_rate }}%</p>
+        </div>
+
+        <div class="card summary-card highlight">
+            <h3>📅 Monthly EMI</h3>
+            <div class="amount primary">₹{{ "{:,.2f}".format(data.monthly_emi) }}</div>
+            <p class="note">{{ data.emi_to_income_ratio }}% of your income</p>
+        </div>
+
+        <div class="card summary-card">
+            <h3>💳 Total Payment</h3>
+            <div class="amount">₹{{ "{:,.2f}".format(data.total_payment) }}</div>
+            <p class="note">Principal + Interest</p>
+        </div>
+    </div>
+
+    <!-- Detailed Breakdown -->
+    <div class="card detail-card">
+        <h2>📊 Financial Breakdown</h2>
+        <div class="breakdown-grid">
+            <div class="breakdown-item">
+                <span class="label">Item Cost:</span>
+                <span class="value">₹{{ "{:,.2f}".format(data.item_cost) }}</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="label">Down Payment (20%):</span>
+                <span class="value">₹{{ "{:,.2f}".format(data.down_payment) }}</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="label">Loan Amount:</span>
+                <span class="value">₹{{ "{:,.2f}".format(data.loan_amount) }}</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="label">Interest Rate:</span>
+                <span class="value">{{ data.interest_rate }}% p.a.</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="label">Loan Tenure:</span>
+                <span class="value">{{ data.tenure_years }} years ({{ data.tenure_years * 12 }} months)</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="label">Monthly EMI:</span>
+                <span class="value highlight-text">₹{{ "{:,.2f}".format(data.monthly_emi) }}</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="label">Total Interest:</span>
+                <span class="value">₹{{ "{:,.2f}".format(data.total_interest) }}</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="label">Total Payment:</span>
+                <span class="value">₹{{ "{:,.2f}".format(data.total_payment) }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Savings Timeline -->
+    {% if data.months_to_save is not none %}
+    <div class="card savings-card">
+        <h2>⏱️ Savings Timeline</h2>
+        <p>Based on your current financial situation:</p>
+        <ul>
+            <li>Current Savings: <strong>₹{{ "{:,.2f}".format(data.savings) }}</strong></li>
+            <li>Required Down Payment: <strong>₹{{ "{:,.2f}".format(data.down_payment) }}</strong></li>
+            <li>Monthly Surplus: <strong>₹{{ "{:,.2f}".format(data.income - data.expenses) }}</strong></li>
+        </ul>
+        {% if data.months_to_save == 0 %}
+            <div class="timeline-result success">
+                ✅ Great! You already have enough savings for the down payment!
+            </div>
+        {% elif data.months_to_save > 0 %}
+            <div class="timeline-result">
+                📆 You need to save for approximately <strong>{{ data.months_to_save }} months</strong> ({{ "%.1f"|format(data.months_to_save / 12) }} years) to reach your down payment goal.
+            </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="card savings-card warning">
+        <h2>⚠️ Savings Alert</h2>
+        <p>Your monthly expenses exceed or equal your income. Consider increasing income or reducing expenses before planning this purchase.</p>
+    </div>
+    {% endif %}
+
+    <!-- Charts -->
+    <div class="chart-container">
+        <div class="card chart-card">
+            <h3>Monthly Financial Overview</h3>
+            <canvas id="financialChart"></canvas>
+        </div>
+        <div class="card chart-card">
+            <h3>Loan vs Interest</h3>
+            <canvas id="loanChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Financial Advice -->
+    <div class="card advice-card">
+        <h2>💡 Financial Advice</h2>
+        <ul class="advice-list">
+            {% for advice in data.advice %}
+                <li>{{ advice }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-buttons">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Create New Plan</a>
+        <a href="{{ url_for('history') }}" class="btn btn-primary">View History</a>
+        <a href="{{ url_for('generate_report', plan_id=data.plan_id) }}" class="btn btn-success">Download PDF</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Financial Overview Chart
+    const financialCtx = document.getElementById('financialChart').getContext('2d');
+    new Chart(financialCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Income', 'Expenses', 'EMI', 'Surplus'],
+            datasets: [{
+                label: 'Amount (₹)',
+                data: [
+                    {{ data.income }},
+                    {{ data.expenses }},
+                    {{ data.monthly_emi }},
+                    {{ data.income - data.expenses - data.monthly_emi }}
+                ],
+                backgroundColor: [
+                    'rgba(46, 204, 113, 0.8)',
+                    'rgba(231, 76, 60, 0.8)',
+                    'rgba(52, 152, 219, 0.8)',
+                    'rgba(241, 196, 15, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(46, 204, 113, 1)',
+                    'rgba(231, 76, 60, 1)',
+                    'rgba(52, 152, 219, 1)',
+                    'rgba(241, 196, 15, 1)'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return '₹' + context.parsed.y.toLocaleString('en-IN');
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '₹' + value.toLocaleString('en-IN');
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // Loan vs Interest Chart
+    const loanCtx = document.getElementById('loanChart').getContext('2d');
+    new Chart(loanCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Principal Loan', 'Interest'],
+            datasets: [{
+                data: [
+                    {{ data.loan_amount }},
+                    {{ data.total_interest }}
+                ],
+                backgroundColor: [
+                    'rgba(52, 152, 219, 0.8)',
+                    'rgba(231, 76, 60, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(52, 152, 219, 1)',
+                    'rgba(231, 76, 60, 1)'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.label + ': ₹' + context.parsed.toLocaleString('en-IN');
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Smart Purchase Planner{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero">
+        <h1>Plan Your Dream Purchase</h1>
+        <p>Make informed financial decisions with smart loan calculations and personalized advice</p>
+    </div>
+
+    {% if not current_user.is_authenticated %}
+        <div class="alert alert-info">
+            <strong>Note:</strong> Please <a href="{{ url_for('login') }}">login</a> or <a href="{{ url_for('register') }}">register</a> to save your plans and access advanced features.
+        </div>
+    {% endif %}
+
+    <div class="form-container">
+        <form action="{{ url_for('result') }}" method="POST" id="purchaseForm">
+            <div class="form-section">
+                <h2>Personal Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age" required min="18" max="100" placeholder="30">
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required placeholder="Mumbai">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Financial Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="income">Monthly Income (₹) *</label>
+                        <input type="number" id="income" name="income" required min="0" step="0.01" placeholder="50000">
+                    </div>
+                    <div class="form-group">
+                        <label for="expenses">Monthly Expenses (₹) *</label>
+                        <input type="number" id="expenses" name="expenses" required min="0" step="0.01" placeholder="25000">
+                    </div>
+                    <div class="form-group">
+                        <label for="savings">Current Savings (₹) *</label>
+                        <input type="number" id="savings" name="savings" required min="0" step="0.01" placeholder="100000">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Purchase Details</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="purchase_type">Purchase Type *</label>
+                        <select id="purchase_type" name="purchase_type" required>
+                            <option value="">Select type</option>
+                            <option value="Flat">Flat/House</option>
+                            <option value="Car">Car</option>
+                            <option value="Bike">Bike</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="item_cost">Item Cost (₹) *</label>
+                        <input type="number" id="item_cost" name="item_cost" required min="0" step="0.01" placeholder="3000000">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="interest_rate">Interest Rate (% p.a.) *</label>
+                        <input type="number" id="interest_rate" name="interest_rate" required min="0" max="30" step="0.1" placeholder="8.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="tenure_years">Loan Tenure (Years) *</label>
+                        <input type="number" id="tenure_years" name="tenure_years" required min="1" max="30" placeholder="15">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Calculate My Plan</button>
+                <button type="reset" class="btn btn-secondary">Reset Form</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Smart Calculations</h3>
+            <p>Accurate EMI, down payment, and interest calculations based on proven financial formulas</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💡</div>
+            <h3>Personalized Advice</h3>
+            <p>Get tailored financial recommendations based on your income, expenses, and goals</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Visual Analytics</h3>
+            <p>Interactive charts to help you understand your financial breakdown at a glance</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>PDF Reports</h3>
+            <p>Download professional reports of your purchase plans for future reference</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

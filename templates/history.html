@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}History - Smart Purchase Planner{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Your Purchase Plans</h1>
+        <p>View and manage all your saved purchase plans</p>
+    </div>
+
+    {% if plans %}
+        <div class="history-grid">
+            {% for plan in plans %}
+                <div class="card history-card">
+                    <div class="history-header">
+                        <h3>{{ plan.purchase_type }}</h3>
+                        <span class="date">{{ plan.created_at.strftime('%b %d, %Y') }}</span>
+                    </div>
+                    <div class="history-body">
+                        <div class="history-info">
+                            <p><strong>Name:</strong> {{ plan.name }}</p>
+                            <p><strong>Item Cost:</strong> ₹{{ "{:,.2f}".format(plan.item_cost) }}</p>
+                            <p><strong>Monthly EMI:</strong> ₹{{ "{:,.2f}".format(plan.monthly_emi) }}</p>
+                            <p><strong>Loan Amount:</strong> ₹{{ "{:,.2f}".format(plan.loan_amount) }}</p>
+                            <p><strong>Tenure:</strong> {{ plan.tenure_years }} years @ {{ plan.interest_rate }}%</p>
+                        </div>
+                    </div>
+                    <div class="history-actions">
+                        <a href="{{ url_for('generate_report', plan_id=plan.id) }}" class="btn btn-sm btn-primary">
+                            📄 Download PDF
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <h2>No Plans Yet</h2>
+            <p>You haven't created any purchase plans yet. Start planning your dream purchase now!</p>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Create Your First Plan</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
