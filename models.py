@@ -1,20 +1,14 @@
-from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
-from datetime import datetime
 
-db = SQLAlchemy()
-
-class User(UserMixin, db.Model):
+class User(UserMixin):
     """User model for authentication"""
-    id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(80), unique=True, nullable=False)
-    email = db.Column(db.String(120), unique=True, nullable=False)
-    password_hash = db.Column(db.String(200), nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
-    
-    # Relationship with purchase plans
-    plans = db.relationship('PurchasePlan', backref='user', lazy=True, cascade='all, delete-orphan')
+    def __init__(self, user_data: dict):
+        self.id = int(user_data['id'])
+        self.username = user_data['username']
+        self.email = user_data['email']
+        self.password_hash = user_data['password_hash']
+        self.created_at = user_data.get('created_at', '')
     
     def set_password(self, password):
         """Hash and set the user password"""
@@ -24,44 +18,37 @@ class User(UserMixin, db.Model):
         """Check if provided password matches hash"""
         return check_password_hash(self.password_hash, password)
     
+    def get_id(self):
+        """Return user ID as string for flask-login"""
+        return str(self.id)
+    
     def __repr__(self):
         return f'<User {self.username}>'
 
 
-class PurchasePlan(db.Model):
+class PurchasePlan:
     """Purchase plan model to store user's financial plans"""
-    id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
-    
-    # Personal information
-    name = db.Column(db.String(100), nullable=False)
-    age = db.Column(db.Integer, nullable=False)
-    city = db.Column(db.String(100), nullable=False)
-    
-    # Financial data
-    income = db.Column(db.Float, nullable=False)
-    expenses = db.Column(db.Float, nullable=False)
-    savings = db.Column(db.Float, nullable=False)
-    
-    # Purchase details
-    purchase_type = db.Column(db.String(50), nullable=False)  # Flat, Car, Bike
-    item_cost = db.Column(db.Float, nullable=False)
-    interest_rate = db.Column(db.Float, nullable=False)
-    tenure_years = db.Column(db.Integer, nullable=False)
-    
-    # Calculated values
-    down_payment = db.Column(db.Float, nullable=False)
-    loan_amount = db.Column(db.Float, nullable=False)
-    monthly_emi = db.Column(db.Float, nullable=False)
-    total_payment = db.Column(db.Float, nullable=False)
-    total_interest = db.Column(db.Float, nullable=False)
-    months_to_save = db.Column(db.Float)
-    
-    # Financial advice
-    advice = db.Column(db.Text)
-    
-    # Metadata
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    def __init__(self, plan_data: dict):
+        self.id = int(plan_data['id']) if 'id' in plan_data else None
+        self.user_id = int(plan_data['user_id'])
+        self.name = plan_data['name']
+        self.age = int(plan_data['age'])
+        self.city = plan_data['city']
+        self.income = float(plan_data['income'])
+        self.expenses = float(plan_data['expenses'])
+        self.savings = float(plan_data['savings'])
+        self.purchase_type = plan_data['purchase_type']
+        self.item_cost = float(plan_data['item_cost'])
+        self.interest_rate = float(plan_data['interest_rate'])
+        self.tenure_years = int(plan_data['tenure_years'])
+        self.down_payment = float(plan_data['down_payment'])
+        self.loan_amount = float(plan_data['loan_amount'])
+        self.monthly_emi = float(plan_data['monthly_emi'])
+        self.total_payment = float(plan_data['total_payment'])
+        self.total_interest = float(plan_data['total_interest'])
+        self.months_to_save = float(plan_data['months_to_save']) if plan_data.get('months_to_save') else None
+        self.advice = plan_data.get('advice', '')
+        self.created_at = plan_data.get('created_at', '')
     
     def __repr__(self):
         return f'<PurchasePlan {self.purchase_type} - {self.name}>'

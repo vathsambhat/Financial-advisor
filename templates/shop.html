@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Shop - Smart Mart{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Smart Mart</h1>
+        <p>Simple shopping mart demo — browse products and view details.</p>
+    </div>
+
+    <div class="shop-grid">
+        {% for product in products %}
+        <div class="product-card card">
+            <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+            <h3>{{ product.name }}</h3>
+            <p class="product-category">{{ product.category }}</p>
+            <p class="product-price">₹{{ '%.2f'|format(product.price) }}</p>
+            <div class="product-actions">
+                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-sm">View</a>
+                <button class="btn btn-primary btn-sm" onclick="addToCart({{ product.id }})">Add to Cart</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

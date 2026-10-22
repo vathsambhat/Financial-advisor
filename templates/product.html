@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name if product else 'Product Not Found' }} - Smart Mart{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% if not product %}
+        <div class="empty-state card">
+            <div class="empty-icon">🛒</div>
+            <h2>Product not found</h2>
+            <p>The product you are looking for does not exist.</p>
+            <a href="{{ url_for('shop') }}" class="btn btn-primary">Back to Shop</a>
+        </div>
+    {% else %}
+        <div class="product-detail card">
+            <div class="detail-grid">
+                <div class="detail-image">
+                    <img src="{{ product.image }}" alt="{{ product.name }}">
+                </div>
+                <div class="detail-info">
+                    <h1>{{ product.name }}</h1>
+                    <p class="product-category">{{ product.category }}</p>
+                    <p class="product-price">₹{{ '%.2f'|format(product.price) }}</p>
+                    <p class="product-desc">{{ product.description }}</p>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart({{ product.id }})">Add to Cart</button>
+                        <a href="{{ url_for('shop') }}" class="btn btn-secondary">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

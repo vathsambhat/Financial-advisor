@@ -1,0 +1,30 @@
+id,user_id,name,age,city,income,expenses,savings,purchase_type,item_cost,interest_rate,tenure_years,down_payment,loan_amount,monthly_emi,total_payment,total_interest,months_to_save,advice,created_at
+1,1,Ayush,30,manglore,100000.0,25000.0,1000000.0,Flat,10000000.0,8.5,15,2000000.0,8000000.0,78779.16,14180248.8,6180248.8,13.3,"⚠️ Your EMI is too high (>60% of income). Consider increasing the loan tenure or down payment to reduce monthly burden.
+💰 Try to increase your savings to at least 20% of the item cost for a better loan deal.
+⚠️ After EMI, you'll have limited surplus. Maintain an emergency fund for unexpected expenses.",2025-11-05T16:26:39.039229
+2,1,Ayush.h,30,manglore,200000.0,80000.0,4000000.0,Car,10000000.0,8.5,15,2000000.0,8000000.0,78779.16,14180248.8,6180248.8,0,"✅ Great! Your EMI is comfortable (<40% of income). You can comfortably afford this purchase.
+🌟 Excellent! You have good savings. This will help reduce your loan burden.",2025-11-05T16:40:16.558287
+3,1,ayush,60,manglore,30000.0,5000.0,2000000.0,Flat,5000000.0,11.0,5,1000000.0,4000000.0,86969.69,5218181.4,1218181.4,0,"⚠️ Your EMI is too high (>60% of income). Consider increasing the loan tenure or down payment to reduce monthly burden.
+🌟 Excellent! You have good savings. This will help reduce your loan burden.
+⚠️ After EMI, you'll have limited surplus. Maintain an emergency fund for unexpected expenses.",2025-11-05T16:43:04.354873
+4,3,Sumedha KM,19,uppinangady,10000.0,5000.0,9000.0,Car,30000000.0,8.0,25,6000000.0,24000000.0,185235.89,55570767.0,31570767.0,1198.2,"⚠️ Your EMI is too high (>60% of income). Consider increasing the loan tenure or down payment to reduce monthly burden.
+🎯 Your current savings are low (<10% of item cost). Focus on building your savings before applying for a loan.
+⚠️ After EMI, you'll have limited surplus. Maintain an emergency fund for unexpected expenses.",2025-11-05T17:28:40.596274
+5,3,Shrivathsa bhat m,19,uppinangady,200000.0,80000.0,4000000.0,Car,3000000.0,8.0,5,600000.0,2400000.0,48663.35,2919801.0,519801.0,0,"✅ Great! Your EMI is comfortable (<40% of income). You can comfortably afford this purchase.
+🌟 Excellent! You have good savings. This will help reduce your loan burden.",2025-11-05T17:35:29.449401
+6,4,vivian derick lobo,19,udupi,20000.0,8000.0,100000.0,Bike,250000.0,11.0,5,50000.0,200000.0,4348.48,260908.8,60908.8,0,"✅ Great! Your EMI is comfortable (<40% of income). You can comfortably afford this purchase.
+🌟 Excellent! You have good savings. This will help reduce your loan burden.",2025-11-06T04:09:49.800095
+7,3,Shrivathsa bhat m,30,manglore,20000.0,10000.0,300000.0,Flat,2000000.0,9.0,20,400000.0,1600000.0,14395.62,3454948.8,1854948.8,10.0,"⚠️ Your EMI is too high (>60% of income). Consider increasing the loan tenure or down payment to reduce monthly burden.
+💰 Try to increase your savings to at least 20% of the item cost for a better loan deal.
+⚠️ After EMI, you'll have limited surplus. Maintain an emergency fund for unexpected expenses.",2025-11-08T05:42:37.859718
+8,6,ramesha,30,manglore,200000.0,80000.0,5000000.0,Flat,3000000.0,7.0,10,600000.0,2400000.0,27866.04,3343924.8,943924.8,0,"✅ Great! Your EMI is comfortable (<40% of income). You can comfortably afford this purchase.
+🌟 Excellent! You have good savings. This will help reduce your loan burden.",2025-11-16T08:29:44.787441
+9,6,ramesha,30,manglore,1.0,2.0,20.0,Car,8000.0,2.0,1,1600.0,6400.0,539.13,6469.56,69.56,,"⚠️ Your EMI is too high (>60% of income). Consider increasing the loan tenure or down payment to reduce monthly burden.
+💡 Your expenses are high (>70% of income). Try reducing non-essential expenses to save more each month.
+🎯 Your current savings are low (<10% of item cost). Focus on building your savings before applying for a loan.
+⚠️ After EMI, you'll have limited surplus. Maintain an emergency fund for unexpected expenses.",2025-11-16T08:34:16.905954
+10,6,ramesha,30,uppinangady,0.0,1000.0,0.0,Bike,30000.0,4.0,5,6000.0,24000.0,442.0,26520.0,2520.0,,"✅ Great! Your EMI is comfortable (<40% of income). You can comfortably afford this purchase.
+🎯 Your current savings are low (<10% of item cost). Focus on building your savings before applying for a loan.
+⚠️ After EMI, you'll have limited surplus. Maintain an emergency fund for unexpected expenses.",2025-11-16T08:37:31.788987
+11,6,ramesha,30,manglore,200000.0,80000.0,5000000.0,Flat,3000000.0,7.0,10,600000.0,2400000.0,27866.04,3343924.8,943924.8,0,"✅ Great! Your EMI is comfortable (<40% of income). You can comfortably afford this purchase.
+🌟 Excellent! You have good savings. This will help reduce your loan burden.",2025-11-16T08:40:43.589397
